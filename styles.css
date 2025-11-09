@@ -1,0 +1,366 @@
+/* ========================== */
+/*  CSS - المستقبل 2500م      */
+/* ========================== */
+
+/* --- Custom Fonts --- */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Orbitron:wght@500;700&display=swap');
+
+/* --- Variables Colors & Theme --- */
+:root {
+    --color-primary: #39FF14; /* Hyper Neon Green */
+    --color-secondary: #00BFFF; /* Deep Cyan */
+    --color-accent: #FF00FF; /* Magenta Highlight */
+    --color-background: #0A0A1F; /* Dark Future Background */
+    --color-card-bg: rgba(10,10,31,0.95);
+    --color-text: #E0E0FF;
+    --color-border: #39FF1460;
+    --font-heading: 'Orbitron', sans-serif;
+    --font-body-ar: 'Cairo', sans-serif;
+    --font-body-en: 'Orbitron', sans-serif;
+    --glow-shadow: 0 0 10px var(--color-primary), 0 0 20px rgba(57, 255, 20, 0.7);
+}
+
+/* --- Global Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body-ar);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    overflow-x: hidden;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at bottom, #0a0a1f 0%, #000 100%);
+    position: relative;
+}
+
+/* --- Stars Background --- */
+#stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 200%;
+    background: transparent;
+    z-index: 0;
+    pointer-events: none;
+}
+
+@keyframes star-fall {
+    0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(2000px) translateX(500px) rotate(360deg); opacity: 0; }
+}
+
+/* Generate stars using pseudo-elements */
+#stars::before,
+#stars::after {
+    content: '';
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    box-shadow: 
+        100px 200px #fff, 300px 400px #0ff, 600px 700px #f0f, 
+        800px 900px #39ff14, 1200px 1000px #00bfff;
+    animation: star-fall 100s linear infinite;
+}
+
+/* --- Bi-Directional Support --- */
+[data-lang="ar"] { font-family: var(--font-body-ar); direction: rtl; text-align: right; }
+[data-lang="en"] { font-family: var(--font-body-en); direction: ltr; text-align: left; }
+
+/* --- Header & Neon Text --- */
+.header { text-align: center; padding: 20px 0; z-index: 2; position: relative; }
+.subtitle { color: var(--color-text); font-family: var(--font-body-en); margin-top: -5px; font-size: 1.1em; }
+.neon-text { font-family: var(--font-heading); font-size: 3.5em; color: var(--color-primary); text-shadow: var(--glow-shadow); letter-spacing: 2px; animation: neon-pulse 1.5s infinite alternate; }
+@keyframes neon-pulse {
+    from { text-shadow: 0 0 5px var(--color-primary), 0 0 15px rgba(57, 255, 20, 0.5); }
+    to { text-shadow: 0 0 15px var(--color-primary), 0 0 35px rgba(57, 255, 20, 0.9); }
+}
+.dot-blink { animation: blink 1s infinite; }
+@keyframes blink { 0%, 50%, 100% { opacity: 1; } 25%, 75% { opacity: 0; } }
+
+/* --- Content Grid --- */
+.identity-hub { max-width: 1300px; margin: 0 auto; position: relative; z-index: 1; }
+.content-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    padding: 20px;
+}
+
+/* --- Card Styles --- */
+.card {
+    background-color: var(--color-card-bg);
+    padding: 25px;
+    border: 2px solid var(--color-border);
+    clip-path: polygon(5% 0, 95% 0, 100% 100%, 0 100%);
+    box-shadow: 0 0 20px rgba(57,255,20,0.2), 0 0 40px rgba(0,191,255,0.1);
+    transition: all 0.5s ease;
+    position: relative;
+    overflow: hidden;
+}
+.card:hover { transform: perspective(1000px) rotateY(2deg) scale(1.03); box-shadow: 0 0 30px var(--color-secondary), 0 0 50px var(--color-primary); }
+
+/* --- Card Titles --- */
+.card-title { font-size: 1.6em; color: var(--color-secondary); margin-bottom: 20px; padding-left: 10px; border-left: 4px solid var(--color-secondary); }
+[data-lang="ar"] .card-title { border-right: 4px solid var(--color-secondary); border-left: none; padding-right: 10px; padding-left: 0; }
+
+/* --- Wallet Section --- */
+.wallet-data canvas { max-height: 180px; width: 100%; margin-top: 15px; margin-bottom: 15px; }
+.value-highlight { color: var(--color-primary); font-weight: 700; }
+.text-secondary { color: var(--color-secondary); }
+
+/* --- Project List --- */
+.project-list { list-style: none; padding: 0; }
+.project-list li { margin-bottom: 10px; }
+.project-link {
+    color: var(--color-text);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--color-secondary);
+    transition: 0.3s;
+    display: inline-block;
+}
+.project-link:hover { color: var(--color-primary); padding-left: 5px; }
+
+/* --- Buttons & Glow --- */
+.action-btn { display: inline-block; padding: 10px 20px; text-decoration: none; color: var(--color-background); background-color: var(--color-secondary); border-radius: 5px; font-weight: 600; border: 2px solid var(--color-secondary); transition: all 0.3s ease; position: relative; overflow: hidden; }
+.action-btn:hover { background-color: transparent; color: var(--color-secondary); }
+.action-btn-special { background-color: var(--color-primary); border-color: var(--color-primary); color: var(--color-background); }
+.glow-on-hover::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%); transition: transform 0.5s; z-index: -1; }
+.glow-on-hover:hover::before { transform: scale(1.5); }
+
+/* --- Hologram Icons Animation --- */
+.icon-hologram { filter: drop-shadow(0 0 5px var(--color-secondary)); animation: icon-float 3s infinite alternate; }
+@keyframes icon-float { 0% { transform: translateY(0px); } 100% { transform: translateY(-4px); } }
+
+/* --- Language Switch Container --- */
+.lang-switch-container { text-align: right; margin-bottom: 10px; z-index: 2; position: relative; }
+
+/* --- Footer --- */
+.footer { text-align: center; padding: 20px 0; font-size: 0.85em; color: rgba(255,255,255,0.5); }
+
+/* --- Responsive --- */
+@media (min-width: 900px) {
+    .content-grid { grid-template-columns: 2fr 1fr; }
+    .wallet-status { grid-column: 1 / 3; }
+    .about-me { grid-row: 2; grid-column: 1; }
+    .projects { grid-row: 2; grid-column: 2; }
+    .links { grid-row: 3; grid-column: 1 / 3; }
+}
+/* Particle Trail */
+.particle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: #39FF14;
+    border-radius: 50%;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    opacity: 0.8;
+    will-change: transform;
+    animation: particle-fade 0.8s forwards;
+}
+
+@keyframes particle-fade {
+    to { transform: translateY(-50px) scale(0); opacity: 0; }
+}
+.card:active {
+    box-shadow: 0 0 30px #39FF14, 0 0 60px #00BFFF, 0 0 90px #39FF14;
+    transform: scale(1.05);
+    transition: all 0.2s ease;
+}
+@keyframes star-fall {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(100vh) rotate(360deg); }
+}
+@keyframes glitch {
+  0% { text-shadow: 2px 0 #39FF14, -2px 0 #00BFFF; }
+  20% { text-shadow: -2px 0 #39FF14, 2px 0 #00BFFF; }
+  40% { text-shadow: 2px 2px #39FF14, -2px -2px #00BFFF; }
+  60% { text-shadow: -2px -2px #39FF14, 2px 2px #00BFFF; }
+  80% { text-shadow: 2px 0 #39FF14, -2px 0 #00BFFF; }
+  100% { text-shadow: -2px 0 #39FF14, 2px 0 #00BFFF; }
+}
+
+.glitch-text {
+  animation: glitch 1s infinite;
+}
+@keyframes gradient-bg {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+body {
+  background: linear-gradient(270deg, #0A0A1F, #050510, #001F3F, #0A0A1F);
+  background-size: 800% 800%;
+  animation: gradient-bg 20s ease infinite;
+}
+body {
+  cursor: url('https://cdn-icons-png.flaticon.com/512/104/104127.png'), auto;
+}
+.card {
+  perspective: 1000px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: rotateY(10deg) rotateX(5deg) scale(1.05);
+  box-shadow: 0 0 50px #39FF14, 0 0 80px #00BFFF, 0 0 100px #39FF14;
+}
+.hover-neon:hover {
+  text-shadow: 0 0 5px #39FF14, 0 0 20px #00BFFF, 0 0 40px #39FF14;
+  color: #39FF14;
+  transition: all 0.3s ease;
+}
+@keyframes typeEffect {
+  from { width: 0; }
+  to { width: 100%; }
+}
+.typewriter {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid #39FF14;
+  animation: typeEffect 2s steps(30) forwards;
+}
+.tooltip {
+  position: absolute;
+  background: #00BFFF;
+  color: #000;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 0.9em;
+  opacity: 0;
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+.tooltip.show {
+  opacity: 1;
+  transform: translateY(-5px);
+}
+.action-btn:active {
+  transform: scale(0.95) rotateX(5deg) rotateY(5deg);
+  box-shadow: 0 0 30px #39FF14, 0 0 60px #00BFFF;
+}
+document.addEventListener('click', e=>{
+  const audio = new Audio('https://freesound.org/data/previews/341/341695_3248244-lq.mp3');
+  audio.play();
+  for(let i=0;i<10;i++){
+    const p = document.createElement('div');
+    p.style.position='absolute';
+    p.style.width='5px';
+    p.style.height='5px';
+    p.style.background='#39FF14';
+    p.style.borderRadius='50%';
+    p.style.left=e.clientX+'px';
+    p.style.top=e.clientY+'px';
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),800);
+  }
+});
+.neon-glitch:hover {
+  color: #39FF14;
+  text-shadow: 
+    0 0 5px #39FF14,
+    0 0 10px #00BFFF,
+    0 0 20px #39FF14,
+    0 0 40px #00BFFF;
+  animation: glitch 1s infinite;
+}
+@keyframes glitch {
+  0% { text-shadow: 0 0 5px #39FF14, 0 0 10px #00BFFF; }
+  20% { text-shadow: -2px 2px #39FF14, 2px -2px #00BFFF; }
+  40% { text-shadow: 2px -2px #39FF14, -2px 2px #00BFFF; }
+  60% { text-shadow: -1px 1px #39FF14, 1px -1px #00BFFF; }
+  80% { text-shadow: 1px -1px #39FF14, -1px 1px #00BFFF; }
+  100% { text-shadow: 0 0 5px #39FF14, 0 0 10px #00BFFF; }
+}
+.action-btn:hover {
+  transform: scale(1.1) rotateZ(1deg);
+  box-shadow: 0 0 15px #39FF14, 0 0 30px #00BFFF, 0 0 60px #39FF14;
+}
+.typewriter {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid #39FF14;
+  animation: typeEffect 2s steps(40) forwards;
+}
+@keyframes typeEffect {
+  from { width: 0; }
+  to { width: 100%; }
+}
+body.dark-mode {
+  background: linear-gradient(45deg, #050510, #0A0A1F);
+  color: #E0E0FF;
+}
+body.dark-mode .card {
+  border-color: #00BFFF;
+  background-color: #0A0A1F;
+}
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(2px, -2px); }
+  60% { transform: translate(-1px, 1px); }
+  80% { transform: translate(1px, -1px); }
+  100% { transform: translate(0); }
+}
+
+.glitch-hover:hover {
+  animation: glitch 0.3s infinite;
+}
+.action-btn-special {
+  background: linear-gradient(270deg, #39FF14, #00BFFF, #FF00FF);
+  background-size: 600% 600%;
+  animation: gradientShift 5s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.action-btn:hover {
+    box-shadow: 0 0 20px #39FF14, 0 0 40px #00BFFF;
+    transform: scale(1.1);
+    transition: 0.3s;
+}
+.dot-blink {
+    animation: blink 1s infinite;
+}
+@keyframes blink {
+    0%, 50%, 100% {opacity: 1;}
+    25%, 75% {opacity: 0.3;}
+}
+body {
+    background: linear-gradient(-45deg, #0a0a1f, #00000a, #050515, #001f33);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+}
+@keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+body {
+    background: linear-gradient(-45deg, #0a0a1f, #00000a, #050515, #001f33);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+.action-btn:hover {
+    box-shadow: 0 0 20px #39FF14, 0 0 40px #00BFFF;
+    transform: scale(1.1);
+    transition: 0.3s;
+}

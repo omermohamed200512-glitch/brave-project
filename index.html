@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n-key="doc_title">محمد حامد .brave | هوية لامركزية</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+    <!-- Background Stars & Sound -->
+    <div id="stars"></div>
+    <audio id="bg-music" loop autoplay>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="identity-hub" data-lang="ar">
+        
+        <div class="lang-switch-container">
+            <button id="lang-toggle" class="action-btn-special glow-on-hover">
+                <span class="lang-text" data-i18n-key="switch_lang">English</span>
+                <span class="icon-glow">🌐</span>
+            </button>
+        </div>
+
+        <header class="header">
+            <h1 class="neon-text" data-i18n-key="name">محمد حامد <span class="dot-blink">.</span> brave</h1>
+            <p class="subtitle" data-i18n-key="title">مهندس حلول لامركزية | Decentralized Solutions Engineer</p>
+        </header>
+
+        <main class="content-grid">
+            
+            <section class="card wallet-status">
+                <h2 class="card-title" data-i18n-key="status_title">🚨 حالة المحفظة (ON-CHAIN DATA)</h2>
+                <div class="wallet-data">
+                    <p><strong data-i18n-key="bat_balance_label">رصيد BAT المُحاكى:</strong> <span id="bat-balance" class="value-highlight">...</span> BAT</p>
+                    <p><strong data-i18n-key="activity_label">آخر نشاط:</strong> <span id="last-activity" class="text-secondary">...</span></p>
+                    <canvas id="batChart"></canvas>
+                    <button class="connect-btn action-btn glow-on-hover" data-i18n-key="connect_btn">ربط المحفظة</button>
+                </div>
+            </section>
+
+            <section class="card about-me">
+                <h2 class="card-title" data-i18n-key="about_title">👨‍💻 نبذة عني</h2>
+                <p class="description" data-i18n-key="about_text">
+                    أنا محمد حامد، متخصص في هندسة حلول البلوكشين وتطوير الـ DApps. أركز على بناء الجسور بين Web2 و Web3 باستخدام أحدث الأطر مثل React و Solidity. نطاقي .brave هو هويتي الرقمية الثابتة.
+                </p>
+            </section>
+
+            <section class="card projects">
+                <h2 class="card-title" data-i18n-key="projects_title">🛠 المشاريع والخبرات</h2>
+                <ul class="project-list">
+                    <li><a href="#" class="project-link" data-i18n-key="project_1">منصة DApp لتتبع الرموز المميزة (Tokens)</a></li>
+                    <li><a href="#" class="project-link" data-i18n-key="project_2">دراسة حالة في أمن العقود الذكية لشبكة Polygon</a></li>
+                    <li><a href="#" class="project-link" data-i18n-key="project_3">مساهمة مفتوحة المصدر في تحسين أداء متصفح Brave</a></li>
+                </ul>
+            </section>
+            
+            <section class="card links">
+                <h2 class="card-title" data-i18n-key="links_title">🔗 الروابط الرقمية</h2>
+                <div class="link-grid">
+                    <a href="#" class="action-btn glow-on-hover" target="_blank">GitHub <span class="icon-hologram">⚛</span></a>
+                    <a href="#" class="action-btn glow-on-hover" target="_blank">LinkedIn <span class="icon-hologram">💼</span></a>
+                    <a href="#" class="action-btn action-btn-special glow-on-hover" target="_blank" data-i18n-key="contact_btn">تواصل عبر Encrypted Mail <span class="icon-hologram">🔒</span></a>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="footer">
+            <p data-i18n-key="footer_text">&copy; 2025 محمد حامد. يعمل على تقنية Web3 | تحدي Brave لبناء المواقع</p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
+<canvas id="starfield"></canvas>
+<link rel="stylesheet" href="styles.css">
+<script src="script.js" defer></script>
+<canvas id="starfield"></canvas>
